@@ -13,7 +13,6 @@ using UnityEngine;
 
 public enum ItemType
 {
-    Weapon,
     Equipment,
     Consumable,
     Material,
@@ -30,5 +29,6 @@ public enum EquipmentType
     Boots,
     Weapon,
     Shield,
+    Tools,
     Accessory
 }
