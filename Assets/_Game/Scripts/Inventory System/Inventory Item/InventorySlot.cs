@@ -11,8 +11,7 @@ public class InventorySlot :
     IEndDragHandler,
     IDropHandler,
     IPointerEnterHandler,
-    IPointerExitHandler,
-    IPointerClickHandler
+    IPointerExitHandler
 {
     [Header("UI")]
     [SerializeField] private Image icon;
@@ -172,43 +171,50 @@ public class InventorySlot :
     #region Pointer Events
     public void OnPointerEnter(PointerEventData eventData)
     {
-        // Handle pointer enter event
-        // ToDo Show Tooltip with item details
+        if (slotData.item == null)
+            return;
+        if(draggedSlot != null)
+            return;
+        TooltipViewer.Instance.ShowTooltip(
+            slotData.IsEmpty() ? "Empty Slot" : slotData.item.itemName,
+            slotData.IsEmpty() ? "This slot is empty." : slotData.item.description,
+            eventData
+        );
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        // Handle pointer exit event
-        // ToDo Hide Tooltip
+        TooltipViewer.Instance.HideTooltip();
     }
 
-public void OnPointerClick(PointerEventData eventData)
-{
-    if (eventData.button != PointerEventData.InputButton.Right)
-        return;
 
-    if (draggedSlot == null)
-        return;
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Right)
+            return;
 
-    if (!slotData.IsEmpty())
-        return;
+        if (draggedSlot == null)
+            return;
 
-    if (draggedSlot.slotData.amount <= 1)
-        return;
+        if (!slotData.IsEmpty())
+            return;
 
-    int splitAmount = draggedSlot.slotData.amount / 2;
+        if (draggedSlot.slotData.amount <= 1)
+            return;
 
-    slotData.item = draggedSlot.slotData.item;
-    slotData.amount = splitAmount;
+        int splitAmount = draggedSlot.slotData.amount / 2;
 
-    draggedSlot.slotData.amount -= splitAmount;
+        slotData.item = draggedSlot.slotData.item;
+        slotData.amount = splitAmount;
 
-    RefreshUI();
-    draggedSlot.RefreshUI();
+        draggedSlot.slotData.amount -= splitAmount;
 
-    draggedSlot = null;
-    HideDragIcon();
-}
+        RefreshUI();
+        draggedSlot.RefreshUI();
+
+        draggedSlot = null;
+        HideDragIcon();
+    }
     #endregion
 
     #region Helpers
