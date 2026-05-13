@@ -4,49 +4,45 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventorySlot :
+public abstract class BaseSlot :
     MonoBehaviour,
     IBeginDragHandler,
     IDragHandler,
     IEndDragHandler,
     IDropHandler,
     IPointerEnterHandler,
-    IPointerExitHandler
+    IPointerExitHandler,
+    IPointerClickHandler
 {
     [Header("UI")]
-    [SerializeField] private Image icon;
-    [SerializeField] private TextMeshProUGUI amountText;
+    [SerializeField] protected Image icon;
+    [SerializeField] protected TextMeshProUGUI amountText;
 
     [Header("Data")]
     public InventorySlotData slotData;
 
-    [Header("Restrictions")]
-    [Tooltip("If not None, only items of this equipment type can be placed in this slot.")]
-    [SerializeField]
-    private EquipmentType allowedEquipmentType = EquipmentType.None;
-
     [Header("Drag UI")]
-    [SerializeField] private Image dragIcon;
-    [SerializeField] private TextMeshProUGUI dragAmountText;
+    [SerializeField] protected Image dragIcon;
+    [SerializeField] protected TextMeshProUGUI dragAmountText;
 
-    private static InventorySlot draggedSlot;
+    protected static BaseSlot draggedSlot;
 
-    private bool IsDragging => draggedSlot == this;
+    protected bool IsDragging => draggedSlot == this;
 
-    private void Start()
+    protected virtual void Start()
     {
         RefreshUI();
-
         HideDragIcon();
     }
 
     #region UI
 
-    public void RefreshUI()
+    public virtual void RefreshUI()
     {
         bool hasItem = slotData != null && !slotData.IsEmpty();
 
         icon.enabled = hasItem;
+
         if (!hasItem)
         {
             amountText.text = "";
@@ -61,7 +57,7 @@ public class InventorySlot :
             : "";
     }
 
-    private void ShowDragIcon()
+    protected virtual void ShowDragIcon()
     {
         if (slotData.IsEmpty())
             return;
@@ -70,15 +66,17 @@ public class InventorySlot :
         dragAmountText.gameObject.SetActive(true);
 
         dragIcon.sprite = slotData.item.itemIcon;
+
         dragIcon.raycastTarget = false;
         dragAmountText.raycastTarget = false;
+
         dragAmountText.text =
             slotData.amount > 1
             ? slotData.amount.ToString()
             : "";
     }
 
-    private void HideDragIcon()
+    protected virtual void HideDragIcon()
     {
         dragIcon.gameObject.SetActive(false);
         dragAmountText.gameObject.SetActive(false);
@@ -86,20 +84,10 @@ public class InventorySlot :
 
     #endregion
 
-    #region Drag & Drop
+    #region Drag
 
-    public void OnBeginDrag(PointerEventData eventData)
+    public virtual void OnBeginDrag(PointerEventData eventData)
     {
-        if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            // Drag Half Stack if right-clicked and stack is greater than 1
-            if (!slotData.IsEmpty() && slotData.amount > 1)
-            {
-                // drag half lower(if stack is odd) of the stack
-            }
-            draggedSlot = this;
-            return;
-        }
         if (slotData.IsEmpty())
             return;
 
@@ -111,7 +99,7 @@ public class InventorySlot :
         amountText.text = "";
     }
 
-    public void OnDrag(PointerEventData eventData)
+    public virtual void OnDrag(PointerEventData eventData)
     {
         if (!IsDragging)
             return;
@@ -120,46 +108,9 @@ public class InventorySlot :
         dragAmountText.transform.position = eventData.position;
     }
 
-    public void OnEndDrag(PointerEventData eventData)
+    public virtual void OnEndDrag(PointerEventData eventData)
     {
-
         RefreshUI();
-
-        HideDragIcon();
-
-        draggedSlot = null;
-    }
-
-    public void OnDrop(PointerEventData eventData)
-    {
-        if (draggedSlot == null || draggedSlot == this)
-            return;
-
-        Item draggedItem = draggedSlot.slotData.item;
-
-        if (!CanPlaceItem(draggedItem))
-        {
-            Debug.Log(
-                $"Cannot place item here. Allowed equipment type: {allowedEquipmentType}"
-            );
-
-            return;
-        }
-
-        // Stack item
-        if (CanStackWith(draggedSlot))
-        {
-            slotData.amount += draggedSlot.slotData.amount;
-
-            draggedSlot.slotData.Clear();
-
-            RefreshUI();
-            draggedSlot.RefreshUI();
-        }
-        else
-        {
-            SwapSlotData(draggedSlot, this);
-        }
 
         HideDragIcon();
 
@@ -168,27 +119,65 @@ public class InventorySlot :
 
     #endregion
 
-    #region Pointer Events
-    public void OnPointerEnter(PointerEventData eventData)
+    #region Drop
+
+    public virtual void OnDrop(PointerEventData eventData)
     {
-        if (slotData.item == null)
+        if (draggedSlot == null || draggedSlot == this)
             return;
-        if(draggedSlot != null)
+
+        if (!CanPlaceItem(draggedSlot.slotData.item))
             return;
+
+        HandleDrop(draggedSlot);
+
+        draggedSlot.RefreshUI();
+        RefreshUI();
+
+        draggedSlot.HideDragIcon();
+
+        draggedSlot = null;
+    }
+
+    protected virtual void HandleDrop(BaseSlot from)
+    {
+        if (CanStackWith(from))
+        {
+            slotData.amount += from.slotData.amount;
+
+            from.slotData.Clear();
+        }
+        else
+        {
+            SwapSlotData(from, this);
+        }
+    }
+
+    #endregion
+
+    #region Pointer
+
+    public virtual void OnPointerEnter(PointerEventData eventData)
+    {
+        if (slotData.IsEmpty())
+            return;
+
+        if (draggedSlot != null)
+            return;
+
         TooltipViewer.Instance.ShowTooltip(
-            slotData.IsEmpty() ? "Empty Slot" : slotData.item.itemName,
-            slotData.IsEmpty() ? "This slot is empty." : slotData.item.description,
+            slotData.item.itemName,
+            slotData.item.description,
             eventData
         );
     }
 
-    public void OnPointerExit(PointerEventData eventData)
+    public virtual void OnPointerExit(PointerEventData eventData)
     {
         TooltipViewer.Instance.HideTooltip();
     }
 
-
-    public void OnPointerClick(PointerEventData eventData)
+    public virtual void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Right)
             return;
@@ -208,29 +197,23 @@ public class InventorySlot :
         slotData.amount = splitAmount;
 
         draggedSlot.slotData.amount -= splitAmount;
-
-        RefreshUI();
         draggedSlot.RefreshUI();
+        HideDragIcon();
+        RefreshUI();
 
         draggedSlot = null;
-        HideDragIcon();
     }
+
     #endregion
 
     #region Helpers
 
-    private bool CanPlaceItem(Item item)
+    protected virtual bool CanPlaceItem(Item item)
     {
-        if (allowedEquipmentType == EquipmentType.None)
-            return true;
-
-        if (item == null)
-            return true;
-
-        return item.equipmentType == allowedEquipmentType;
+        return true;
     }
 
-    private bool CanStackWith(InventorySlot other)
+    protected bool CanStackWith(BaseSlot other)
     {
         if (slotData.IsEmpty())
             return false;
@@ -243,9 +226,9 @@ public class InventorySlot :
             slotData.item.isStackable;
     }
 
-    private void SwapSlotData(
-        InventorySlot from,
-        InventorySlot to
+    protected void SwapSlotData(
+        BaseSlot from,
+        BaseSlot to
     )
     {
         InventorySlotData temp = new InventorySlotData
@@ -254,22 +237,11 @@ public class InventorySlot :
             amount = from.slotData.amount
         };
 
-        if (!to.CanPlaceItem(from.slotData.item) || !from.CanPlaceItem(to.slotData.item))
-        {
-            Debug.Log("Cannot place item in target slot.");
-            from.RefreshUI();
-            to.RefreshUI();
-            return;
-        }
-
         from.slotData.item = to.slotData.item;
         from.slotData.amount = to.slotData.amount;
 
         to.slotData.item = temp.item;
         to.slotData.amount = temp.amount;
-
-        from.RefreshUI();
-        to.RefreshUI();
     }
 
     #endregion
