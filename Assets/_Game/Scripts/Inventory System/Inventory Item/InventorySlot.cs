@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,7 +9,10 @@ public class InventorySlot :
     IBeginDragHandler,
     IDragHandler,
     IEndDragHandler,
-    IDropHandler
+    IDropHandler,
+    IPointerEnterHandler,
+    IPointerExitHandler,
+    IPointerClickHandler
 {
     [Header("UI")]
     [SerializeField] private Image icon;
@@ -44,8 +48,6 @@ public class InventorySlot :
         bool hasItem = slotData != null && !slotData.IsEmpty();
 
         icon.enabled = hasItem;
-        dragIcon.enabled = hasItem;
-        dragAmountText.enabled = hasItem;
         if (!hasItem)
         {
             amountText.text = "";
@@ -89,6 +91,16 @@ public class InventorySlot :
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            // Drag Half Stack if right-clicked and stack is greater than 1
+            if (!slotData.IsEmpty() && slotData.amount > 1)
+            {
+                // drag half lower(if stack is odd) of the stack
+            }
+            draggedSlot = this;
+            return;
+        }
         if (slotData.IsEmpty())
             return;
 
@@ -111,8 +123,6 @@ public class InventorySlot :
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (!IsDragging)
-            return;
 
         RefreshUI();
 
@@ -159,6 +169,48 @@ public class InventorySlot :
 
     #endregion
 
+    #region Pointer Events
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        // Handle pointer enter event
+        // ToDo Show Tooltip with item details
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        // Handle pointer exit event
+        // ToDo Hide Tooltip
+    }
+
+public void OnPointerClick(PointerEventData eventData)
+{
+    if (eventData.button != PointerEventData.InputButton.Right)
+        return;
+
+    if (draggedSlot == null)
+        return;
+
+    if (!slotData.IsEmpty())
+        return;
+
+    if (draggedSlot.slotData.amount <= 1)
+        return;
+
+    int splitAmount = draggedSlot.slotData.amount / 2;
+
+    slotData.item = draggedSlot.slotData.item;
+    slotData.amount = splitAmount;
+
+    draggedSlot.slotData.amount -= splitAmount;
+
+    RefreshUI();
+    draggedSlot.RefreshUI();
+
+    draggedSlot = null;
+    HideDragIcon();
+}
+    #endregion
+
     #region Helpers
 
     private bool CanPlaceItem(Item item)
@@ -195,6 +247,14 @@ public class InventorySlot :
             item = from.slotData.item,
             amount = from.slotData.amount
         };
+
+        if (!to.CanPlaceItem(from.slotData.item) || !from.CanPlaceItem(to.slotData.item))
+        {
+            Debug.Log("Cannot place item in target slot.");
+            from.RefreshUI();
+            to.RefreshUI();
+            return;
+        }
 
         from.slotData.item = to.slotData.item;
         from.slotData.amount = to.slotData.amount;
