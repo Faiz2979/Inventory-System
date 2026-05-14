@@ -16,12 +16,11 @@ None
 - `Grid Inventory Slot`
 - `Stacking Item`
 - `Customizeable ScriptableObject Item`
- 
+- `Crafting System` 
+- `Item Tooltip`
 ### TODO
 - `Chest System`
 - `Equipment System`
-- `Crafting System`
-- `Item Tooltip`
 - `Save/Load Inventory`
 - **Fix** :
 
