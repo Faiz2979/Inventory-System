@@ -37,3 +37,6 @@ None
 ### AI Tool
  - ChatGPT
  - Copilot
+
+### Refleksi
+- Salah Satu tantangan terbesar yang saya hadapi adalah implementasi save system, karena sebelumnya belum pernah membuat hal itu, termasuk juga inventory system, sebelumnya saya hanya pernah menggunakan scriptable object sebagai eksperimen saja, belum pernah mengintegrasikan dengan mechanics yang proper
