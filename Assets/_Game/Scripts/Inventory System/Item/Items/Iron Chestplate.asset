@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25a977db188cccb4883f5e90ce773057, type: 3}
   m_Name: Iron Chestplate
   m_EditorClassIdentifier: 
+  itemID: iron_chesplate
   itemName: Iron Chestplate
   itemIcon: {fileID: 21300000, guid: 863110bf70cc5664cb46fc3bdead8a09, type: 3}
   isStackable: 1
   maxStackSize: 1
+  description: No description available.
+  tooltip: No tooltip available.
   itemType: 0
   equipmentType: 2

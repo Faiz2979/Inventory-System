@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25a977db188cccb4883f5e90ce773057, type: 3}
   m_Name: Stick
   m_EditorClassIdentifier: 
-  itemName: 
+  itemID: stick
+  itemName: Stick
   itemIcon: {fileID: 21300000, guid: 41bb9e524da6acd459856c3d95a0bae4, type: 3}
   isStackable: 1
   maxStackSize: 64

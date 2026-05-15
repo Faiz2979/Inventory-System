@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25a977db188cccb4883f5e90ce773057, type: 3}
   m_Name: Iron Pickaxe
   m_EditorClassIdentifier: 
+  itemID: iron_pickaxe
   itemName: Iron Pickaxe
   itemIcon: {fileID: 21300000, guid: f24e8cb7aa3222145a4b97f6bc7010e6, type: 3}
   isStackable: 0
   maxStackSize: 1
+  description: No description available.
+  tooltip: No tooltip available.
   itemType: 0
   equipmentType: 7

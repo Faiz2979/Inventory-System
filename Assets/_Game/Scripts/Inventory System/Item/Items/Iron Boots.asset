@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25a977db188cccb4883f5e90ce773057, type: 3}
   m_Name: Iron Boots
   m_EditorClassIdentifier: 
+  itemID: iron_boots
   itemName: Iron Boots
   itemIcon: {fileID: 21300000, guid: 0c48219d8f580904cac393f0428e1639, type: 3}
   isStackable: 0
   maxStackSize: 1
+  description: No description available.
+  tooltip: No tooltip available.
   itemType: 0
   equipmentType: 4

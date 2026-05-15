@@ -3,6 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Item", menuName = "Inventory System/Create Item")]
 public class Item : ScriptableObject
 {
+    public string itemID;
     public string itemName;
     public Sprite itemIcon;
     public bool isStackable;

@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25a977db188cccb4883f5e90ce773057, type: 3}
   m_Name: Iron Helmet
   m_EditorClassIdentifier: 
+  itemID: iron_helmet
   itemName: Iron Helmet
   itemIcon: {fileID: 21300000, guid: 5fca45e6e602fcf41963f5686277c5e5, type: 3}
   isStackable: 0
   maxStackSize: 1
+  description: No description available.
+  tooltip: No tooltip available.
   itemType: 0
   equipmentType: 1
