@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 41eab0c3c42287746b66e5188848aa50, type: 3}
-  m_Name: Tes Pickaxe
+  m_Name: Iron Chestplate
   m_EditorClassIdentifier: 
   pattern:
   - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 0}
   - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
   - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
-  - {fileID: 0}
-  - {fileID: 11400000, guid: 893391b4b30677d4a9b18a447cad1c92, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 11400000, guid: 893391b4b30677d4a9b18a447cad1c92, type: 2}
-  - {fileID: 0}
-  result: {fileID: 11400000, guid: 1ce0f23d8c27b634f8637ac91a8d84ea, type: 2}
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  result: {fileID: 11400000, guid: f50876dcb1747a34493dc03ef2e6906b, type: 2}
   resultAmount: 1

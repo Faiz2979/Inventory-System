@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41eab0c3c42287746b66e5188848aa50, type: 3}
+  m_Name: Iron Pickaxe
+  m_EditorClassIdentifier: 
+  pattern:
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 11400000, guid: 7a71906c290a88e418719df4c09b1092, type: 2}
+  - {fileID: 0}
+  - {fileID: 11400000, guid: 893391b4b30677d4a9b18a447cad1c92, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 11400000, guid: 893391b4b30677d4a9b18a447cad1c92, type: 2}
+  - {fileID: 0}
+  result: {fileID: 11400000, guid: 1ce0f23d8c27b634f8637ac91a8d84ea, type: 2}
+  resultAmount: 1
