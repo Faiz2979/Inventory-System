@@ -7,6 +7,7 @@ Inventory System is project that i made to learn how to use ScriptableObject at 
 - `A/D` to move left / right
 - `Space` to Jump
 - `Q` to Open Inventory
+- `Right Click` while `dragging` to split stack
 
 ### Item Recipes
 ![Iron Helmet Recipe](image-1.png)
